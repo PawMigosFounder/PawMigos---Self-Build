@@ -1,0 +1,40 @@
+# Local dev dependencies only. The API itself runs via `npm run start:dev`
+# on the host so hot-reload stays snappy. Containerize the API itself in
+# Sprint 1+ once we have a proper staging target.
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: pawmigos-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pawmigos
+      POSTGRES_PASSWORD: pawmigos
+      POSTGRES_DB: pawmigos
+    ports:
+      - "5432:5432"
+    volumes:
+      - pawmigos_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pawmigos -d pawmigos"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: pawmigos-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - pawmigos_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pawmigos_postgres_data:
+  pawmigos_redis_data:

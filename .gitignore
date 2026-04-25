@@ -1,0 +1,68 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Secrets — never commit env files. backend/.env is the active dev secret
+# bag (DATABASE_URL, JWT_ACCESS_SECRET, etc.); .env.example is the only
+# file that ships in source control.
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# Backend build + dependency artifacts
+backend/node_modules/
+backend/dist/
+node_modules/
+
+# Flutter / native build artifacts (the leading-slash root-only rules
+# above don't catch mobile/build, mobile/.dart_tool, or any Pods folder).
+**/build/
+**/.dart_tool/
+**/Pods/
+**/Flutter/ephemeral/
+
+# OS junk (already listed at top, repeated here for clarity)
+.DS_Store
